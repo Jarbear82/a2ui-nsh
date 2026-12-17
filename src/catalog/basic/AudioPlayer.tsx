@@ -1,5 +1,5 @@
 /**
- * A2UI Basic Catalog v1 `AudioPlayer` component on Native Shell (`nsh 0.9.0`).
+ * A2UI Basic Catalog v1 `AudioPlayer` component on Native Shell (`nsh 0.10.0`).
  *
  * Composes an accessible control bar (`Button` Play/Pause, `Slider` scrub bar,
  * elapsed/duration `Text`, optional `description` title) over `nsh`'s
@@ -26,6 +26,7 @@ import { Button, Slider } from "nsh/base";
 import {
   buildAccessibilitySnapshot,
   buildViewAccessibilityProps,
+  mapAccessibilityRole,
   normalizeAccessibility,
   resolveEffectiveLabel,
   useLiveRegionAnnouncement,
@@ -173,7 +174,7 @@ export function BasicAudioPlayer(props: A2uiComponentProps): JSX.Element {
     normalizeAccessibility(props.bridge.accessibility()),
   );
   const a11yOptions = computed<AccessibilityOptions>(() => ({
-    defaultRole: "region",
+    defaultRole: mapAccessibilityRole("region"),
     fallbackLabel:
       descriptionText().length > 0 ? descriptionText() : "Audio Player",
   }));

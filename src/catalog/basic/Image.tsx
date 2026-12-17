@@ -1,5 +1,5 @@
 /**
- * A2UI Basic Catalog v1 `Image` component on Native Shell (`nsh 0.9.0`).
+ * A2UI Basic Catalog v1 `Image` component on Native Shell (`nsh 0.10.0`).
  *
  * Supports `url` (sanitized against unsafe schemes), `description` (fallback
  * accessibility label overridden by `@accessibility.label`), `fit`, `variant`,
@@ -19,6 +19,7 @@ import {
 import {
   buildAccessibilitySnapshot,
   buildViewAccessibilityProps,
+  mapAccessibilityRole,
   normalizeAccessibility,
   type AccessibilityOptions,
 } from "../../renderer/accessibility";
@@ -77,7 +78,7 @@ export function BasicImage(props: A2uiComponentProps): JSX.Element {
   );
   const a11y = computed(() => normalizeAccessibility(props.bridge.accessibility()));
   const a11yOptions = computed<AccessibilityOptions>(() => ({
-    defaultRole: "image",
+    defaultRole: mapAccessibilityRole("image"),
     fallbackLabel: unwrapOptionalString(descProp()),
   }));
   const a11yProps = computed(() =>

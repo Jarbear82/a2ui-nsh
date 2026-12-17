@@ -1,5 +1,5 @@
 /**
- * A2UI Basic Catalog v1 `ChoicePicker` component on Native Shell (`nsh 0.9.0`).
+ * A2UI Basic Catalog v1 `ChoicePicker` component on Native Shell (`nsh 0.10.0`).
  *
  * Maps every combination of `variant` (`mutuallyExclusive` | `multipleSelection`),
  * `displayStyle` (`checkbox` | `chips`), and `filterable` onto accessible
@@ -30,6 +30,7 @@ import { Checkbox, Input, Radio, RadioGroup, Toggle } from "nsh/base";
 import {
   buildAccessibilitySnapshot,
   buildViewAccessibilityProps,
+  mapAccessibilityRole,
   normalizeAccessibility,
   resolveEffectiveLabel,
   useLiveRegionAnnouncement,
@@ -156,7 +157,7 @@ export function BasicChoicePicker(props: A2uiComponentProps): JSX.Element {
 
   const a11y = computed(() => normalizeAccessibility(props.bridge.accessibility()));
   const a11yOptions = computed<AccessibilityOptions>(() => ({
-    defaultRole: !isChips() && !isMulti() ? "radiogroup" : "group",
+    defaultRole: mapAccessibilityRole(!isChips() && !isMulti() ? "radiogroup" : "group"),
     fallbackLabel: labelText().length > 0 ? labelText() : undefined,
   }));
   const effectiveLabel = computed(() =>

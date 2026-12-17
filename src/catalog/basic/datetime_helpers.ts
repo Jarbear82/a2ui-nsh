@@ -4,9 +4,10 @@
  *
  * Bridges A2UI v1.0 ISO 8601 strings (which may be `""`, `"YYYY-MM-DD"`,
  * `"HH:MM"`, `"HH:MM:SS"`, or `"YYYY-MM-DDTHH:MM:SSZ"` / offsets) onto
- * `nsh 0.9.0` `DatePicker` (`DatePickerValue`: a single `"YYYY-MM-DD"` | `null`)
- * and `TimeField` (`string`: `"HH:MM"` | `"HH:MM:SS"`). Measured on `nsh 0.9.0`
- * (2026-12-16): both still reject empty strings and timezone suffixes; headless,
+ * `nsh 0.10.0` `DatePicker` (`DatePickerValue`: an ISO date `"YYYY-MM-DD"`, a
+ * date and time `"YYYY-MM-DDTHH:MM"`, a `[start, end]` range, or `null`) and
+ * `TimeField` (`string`: `"HH:MM"` | `"HH:MM:SS"`). Measured on `nsh 0.10.0`
+ * (2026-12-17): both still reject empty strings and timezone suffixes; headless,
  * `""`, `"…Z"` and `"…+03:00"` log `warn DatePicker.value: expected an ISO date`
  * / `warn TimeField.value: expected a time of day` and are dropped (no day
  * selected; `00:00` shown), while `DatePicker` now also takes `"YYYY-MM-DDTHH:MM"`
@@ -142,7 +143,7 @@ function toMinutesOfDay(hhmm: string): number {
  * Clamps an `"HH:MM"` time within optional `[minTime, maxTime]` bounds.
  *
  * `BasicDateTimeInput` also hands these bounds to `TimeField`'s native
- * `min`/`max` (`nsh 0.9.0`); this clamp stays on every write so the data model
+ * `min`/`max` (`nsh 0.10.0`); this clamp stays on every write so the data model
  * never receives an out-of-range time, whatever the native control does.
  */
 export function clampTimeToBounds(

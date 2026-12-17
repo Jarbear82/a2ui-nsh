@@ -1,5 +1,5 @@
 /**
- * A2UI Basic Catalog v1 `Button` component on Native Shell (`nsh 0.9.0`).
+ * A2UI Basic Catalog v1 `Button` component on Native Shell (`nsh 0.10.0`).
  *
  * Wraps `nsh/base` `<Button>` with `default` / `primary` / `borderless`
  * variants, `@checks` disabled-on-error semantics (warnings and info stay
@@ -19,6 +19,7 @@ import {
 import {
   buildAccessibilitySnapshot,
   buildViewAccessibilityProps,
+  mapAccessibilityRole,
   normalizeAccessibility,
   resolveEffectiveLabel,
   useLiveRegionAnnouncement,
@@ -109,7 +110,7 @@ export function BasicButton(props: A2uiComponentProps): JSX.Element {
 
   const a11y = computed(() => normalizeAccessibility(props.bridge.accessibility()));
   const a11yOptions = computed<AccessibilityOptions>(() => ({
-    defaultRole: "button",
+    defaultRole: mapAccessibilityRole("button"),
     fallbackLabel: inferredLabel(),
   }));
   const effectiveLabel = computed(() =>

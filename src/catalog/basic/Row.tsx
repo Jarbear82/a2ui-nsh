@@ -1,5 +1,5 @@
 /**
- * A2UI Basic Catalog v1 `Row` layout component on Native Shell (`nsh 0.9.0`).
+ * A2UI Basic Catalog v1 `Row` layout component on Native Shell (`nsh 0.10.0`).
  *
  * Arranges static or template-repeated child `ComponentNode`s horizontally,
  * preserving surviving child view identity via `key={(child) => child.id}`.
@@ -9,6 +9,7 @@ import { View, computed, effect, type JSX, type ViewStyle } from "nsh";
 import {
   buildAccessibilitySnapshot,
   buildViewAccessibilityProps,
+  mapAccessibilityRole,
   normalizeAccessibility,
   type AccessibilityOptions,
 } from "../../renderer/accessibility";
@@ -20,7 +21,10 @@ import {
   extractChildNodes,
   mapAlign,
   mapJustify,
+  type FlexDirection,
 } from "./layout_helpers";
+
+const CONTAINER_FLEX_DIRECTION: FlexDirection = "row";
 
 export function BasicRow(props: A2uiComponentProps): JSX.Element {
   const childrenProp = props.bridge.prop("children");
@@ -31,14 +35,14 @@ export function BasicRow(props: A2uiComponentProps): JSX.Element {
   const children = computed(() => extractChildNodes(childrenProp()));
   const a11y = computed(() => normalizeAccessibility(props.bridge.accessibility()));
   const a11yOptions = computed<AccessibilityOptions>(() => ({
-    defaultRole: a11y().label !== undefined ? "group" : undefined,
+    defaultRole: mapAccessibilityRole(a11y().label !== undefined ? "group" : undefined),
   }));
   const a11yProps = computed(() =>
     buildViewAccessibilityProps(a11y(), a11yOptions()),
   );
 
   const containerStyle = computed<ViewStyle>(() => ({
-    flexDirection: "row",
+    flexDirection: CONTAINER_FLEX_DIRECTION,
     justifyContent: mapJustify(justifyProp()),
     alignItems: mapAlign(alignProp()),
     gap: 8,

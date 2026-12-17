@@ -1,11 +1,11 @@
 /**
- * A2UI Basic Catalog v1 `Modal` overlay component on Native Shell (`nsh 0.9.0`).
+ * A2UI Basic Catalog v1 `Modal` overlay component on Native Shell (`nsh 0.10.0`).
  *
  * Mounts only its `trigger` initially; activating the trigger opens an `nsh/base`
  * `<Dialog>` containing `content` with a backdrop, Escape dismissal, an accessible
  * Close button, keyboard focus containment, and focus return on close.
  *
- * Measured on `nsh 0.9.0` (2026-12-16): presses reach only the innermost
+ * Measured on `nsh 0.10.0` (2026-12-17): presses reach only the innermost
  * pressable view (headless, a press on a `<View onPress>` or `nsh/base`
  * `<Button>` inside a `<View onPress>` leaves the outer handler at 0 calls;
  * `measured/press_innermost.test.tsx`), so `Modal` provides
@@ -32,6 +32,7 @@ import { isComponentNode, type ComponentNode } from "../../core/resolver";
 import {
   buildAccessibilitySnapshot,
   buildViewAccessibilityProps,
+  mapAccessibilityRole,
   normalizeAccessibility,
   type AccessibilityOptions,
 } from "../../renderer/accessibility";
@@ -51,8 +52,8 @@ export interface ModalTriggerController {
 
 /**
  * Context provided to a `Modal`'s `trigger` subtree (and cleared inside `content`)
- * so pressable triggers can open their enclosing modal; measured on `nsh 0.9.0`
- * (2026-12-16), presses do not bubble past the innermost pressable view.
+ * so pressable triggers can open their enclosing modal; measured on `nsh 0.10.0`
+ * (2026-12-17), presses do not bubble past the innermost pressable view.
  */
 export const ModalTriggerContext = context<ModalTriggerController | undefined>(
   undefined,
@@ -124,7 +125,7 @@ export function BasicModal(props: A2uiComponentProps): JSX.Element {
     a11y().live === "assertive" ? "alertdialog" : "dialog",
   );
   const a11yOptions = computed<AccessibilityOptions>(() => ({
-    defaultRole: "dialog",
+    defaultRole: mapAccessibilityRole("dialog"),
   }));
   const a11yProps = computed(() =>
     buildViewAccessibilityProps(a11y(), a11yOptions()),

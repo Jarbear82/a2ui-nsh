@@ -1,5 +1,5 @@
 /**
- * A2UI Basic Catalog v1 `Tabs` navigation component on Native Shell (`nsh 0.9.0`).
+ * A2UI Basic Catalog v1 `Tabs` navigation component on Native Shell (`nsh 0.10.0`).
  *
  * Uses `nsh/base` `<Tabs>` + `<Tab>` for native WAI-ARIA tablist semantics,
  * roving-tabindex keyboard navigation (Tab/Shift+Tab, Arrow keys, Home/End,
@@ -13,6 +13,7 @@ import { isComponentNode, type ComponentNode } from "../../core/resolver";
 import {
   buildAccessibilitySnapshot,
   buildViewAccessibilityProps,
+  mapAccessibilityRole,
   normalizeAccessibility,
   useLiveRegionAnnouncement,
   type AccessibilityOptions,
@@ -83,7 +84,7 @@ export function BasicTabs(props: A2uiComponentProps): JSX.Element {
 
   const a11y = computed(() => normalizeAccessibility(props.bridge.accessibility()));
   const a11yOptions = computed<AccessibilityOptions>(() => ({
-    defaultRole: "tablist",
+    defaultRole: mapAccessibilityRole("tablist"),
   }));
   const a11yProps = computed(() =>
     buildViewAccessibilityProps(a11y(), a11yOptions()),

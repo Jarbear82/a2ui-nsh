@@ -1,5 +1,5 @@
 /**
- * A2UI Basic Catalog v1 `Text` component on Native Shell (`nsh 0.9.0`).
+ * A2UI Basic Catalog v1 `Text` component on Native Shell (`nsh 0.10.0`).
  *
  * Renders plain text and `caption` variants via `<Text>` and A2UI's simple
  * Markdown subset (without raw HTML, active links, or images) via `nsh/base`
@@ -12,6 +12,7 @@ import type { ComponentMetadata } from "../../core/catalog";
 import {
   buildAccessibilitySnapshot,
   buildViewAccessibilityProps,
+  mapAccessibilityRole,
   normalizeAccessibility,
   useLiveRegionAnnouncement,
   type AccessibilityOptions,
@@ -118,7 +119,7 @@ export function BasicText(props: A2uiComponentProps): JSX.Element {
   });
 
   const a11yOptions = computed<AccessibilityOptions>(() => ({
-    defaultRole: "text",
+    defaultRole: mapAccessibilityRole("text"),
   }));
   const a11yProps = computed(() =>
     buildViewAccessibilityProps(a11y(), a11yOptions()),

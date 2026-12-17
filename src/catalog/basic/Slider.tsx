@@ -1,5 +1,5 @@
 /**
- * A2UI Basic Catalog v1 `Slider` component on Native Shell (`nsh 0.9.0`).
+ * A2UI Basic Catalog v1 `Slider` component on Native Shell (`nsh 0.10.0`).
  *
  * Wraps `nsh/base` `<Slider>` with A2UI `min` (default `0`), `max`, two-way
  * `DynamicNumber` `value`, division-count `steps` translation (`step = (max - min) / steps`,
@@ -17,10 +17,11 @@ import {
   type JSX,
   type ViewRef,
 } from "nsh";
-import { Slider } from "nsh/base";
+import { Slider, type SliderValue } from "nsh/base";
 import {
   buildAccessibilitySnapshot,
   buildViewAccessibilityProps,
+  mapAccessibilityRole,
   normalizeAccessibility,
   resolveEffectiveLabel,
   useLiveRegionAnnouncement,
@@ -127,6 +128,34 @@ export function clampAndSnapSliderValue(
   return Math.min(max, Math.max(min, cleanFloat(snapped)));
 }
 
+/** The number an `nsh/base` `Slider` event reports: its value, or a range's end. */
+export function sliderEventNumber(value: SliderValue): number {
+  return Array.isArray(value) ? value[1] : value;
+}
+
+/** The `nsh/base` `Slider` handlers `BasicSlider` sets. */
+export interface SliderValueHandlers {
+  readonly onChange: (event: { value: SliderValue }) => void;
+  readonly onChangeEnd: (event: { value: SliderValue }) => void;
+}
+
+/**
+ * Builds `nsh/base` `Slider` handlers that pass every value the slider
+ * reports to `onValue`, from `onChange` and from `onChangeEnd`.
+ * Measured on nsh 0.10.0 (138a434), `--target web`: a drag on the slider
+ * reaches `onChangeEnd` with the released value but never `onChange`
+ * (headless, both fire), so a bound value written only from `onChange`
+ * never changes there.
+ */
+export function sliderValueHandlers(
+  onValue: (raw: number) => void,
+): SliderValueHandlers {
+  const report = (event: { value: SliderValue }): void => {
+    onValue(sliderEventNumber(event.value));
+  };
+  return { onChange: report, onChangeEnd: report };
+}
+
 /** Formats a slider value concisely for display without trailing zeroes. */
 export function formatSliderDisplayValue(value: number): string {
   if (!Number.isFinite(value)) {
@@ -186,7 +215,7 @@ export function BasicSlider(props: A2uiComponentProps): JSX.Element {
     normalizeAccessibility(props.bridge.accessibility()),
   );
   const a11yOptions = computed<AccessibilityOptions>(() => ({
-    defaultRole: "adjustable",
+    defaultRole: mapAccessibilityRole("adjustable"),
     fallbackLabel: labelText().length > 0 ? labelText() : undefined,
   }));
   const effectiveLabel = computed(() =>
@@ -276,12 +305,14 @@ export function BasicSlider(props: A2uiComponentProps): JSX.Element {
         indicatorClass="h-2 w-full rounded-full bg-muted"
         rangeClass={rangeClass()}
         thumbClass={thumbClass()}
-        onChange={(event) => {
+        {...sliderValueHandlers((raw) => {
           const b = bounds();
-          const raw = Array.isArray(event.value) ? event.value[1] : event.value;
           const next = clampAndSnapSliderValue(raw, b.min, b.max, stepsRaw());
-          writeBinding(valueProp(), next);
-        }}
+          // onChangeEnd repeats the last onChange value where both fire.
+          if (next !== unwrapNumber(valueProp())) {
+            writeBinding(valueProp(), next);
+          }
+        })}
       />
 
       <ValidationFeedback
