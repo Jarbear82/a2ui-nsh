@@ -8,5 +8,5 @@
   },
   "exports": {
     "a2ui-nsh": "src/index.ts"
-    }
+  }
 }
